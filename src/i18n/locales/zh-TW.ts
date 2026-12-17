@@ -1058,6 +1058,8 @@ const zhTW: typeof en = {
   "board.columnName": "欄名稱", // Column name
   "board.renameColumn": "重新命名", // Rename
   "board.deleteColumn": "刪除欄", // Delete column
+  "board.deleteAllCards": "刪除所有卡片", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => `刪除 ${n} 張卡片`, // Delete N cards
   "board.addCardHere": "卡片", // Card
   "board.addCardMenu": "新增卡片", // Add card
   "board.noCards": "沒有卡片", // No cards

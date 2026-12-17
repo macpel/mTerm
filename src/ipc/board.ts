@@ -87,6 +87,8 @@ export const boardColumnMove = (projectId: string, columnId: string, beforeColum
   invoke<void>("board_column_move", { projectId, columnId, beforeColumnId });
 /** Delete a column; its cards move to Backlog. */
 export const boardColumnDelete = (projectId: string, columnId: string) => invoke<void>("board_column_delete", { projectId, columnId });
+/** Delete every card in a column; the column stays. */
+export const boardColumnClear = (projectId: string, columnId: string) => invoke<void>("board_column_clear", { projectId, columnId });
 export const boardClaim = (projectId: string, number: number, sessionId: string) =>
   invoke<BoardCard>("board_claim", { projectId, number, sessionId });
 

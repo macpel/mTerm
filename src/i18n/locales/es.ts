@@ -1077,6 +1077,8 @@ const es: typeof en = {
   "board.columnName": "Nombre de la columna", // Column name
   "board.renameColumn": "Cambiar nombre", // Rename
   "board.deleteColumn": "Eliminar columna", // Delete column
+  "board.deleteAllCards": "Eliminar todas las tarjetas", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => n === 1 ? "Eliminar 1 tarjeta" : `Eliminar ${n} tarjetas`, // Delete N cards
   "board.addCardHere": "Tarjeta", // Card
   "board.addCardMenu": "Añadir tarjeta", // Add card
   "board.noCards": "Sin tarjetas", // No cards

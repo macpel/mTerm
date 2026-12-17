@@ -1057,6 +1057,8 @@ const zhCN: typeof en = {
   "board.columnName": "列名",
   "board.renameColumn": "重命名",
   "board.deleteColumn": "删除列",
+  "board.deleteAllCards": "删除所有卡片",
+  "board.deleteAllConfirm": (n: number) => `删除 ${n} 张卡片`,
   "board.addCardHere": "卡片",
   "board.addCardMenu": "添加卡片",
   "board.noCards": "没有卡片",

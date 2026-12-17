@@ -1070,6 +1070,8 @@ const ko: typeof en = {
   "board.columnName": "열 이름", // Column name
   "board.renameColumn": "이름 바꾸기", // Rename
   "board.deleteColumn": "열 삭제", // Delete column
+  "board.deleteAllCards": "모든 카드 삭제", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => `카드 ${n}개 삭제`, // Delete N cards
   "board.addCardHere": "카드", // Card
   "board.addCardMenu": "카드 추가", // Add card
   "board.noCards": "카드 없음", // No cards

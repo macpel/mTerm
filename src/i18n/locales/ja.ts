@@ -1074,6 +1074,8 @@ const ja: typeof en = {
   "board.columnName": "列の名前", // Column name
   "board.renameColumn": "名前を変更", // Rename
   "board.deleteColumn": "列を削除", // Delete column
+  "board.deleteAllCards": "すべてのカードを削除", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => `${n} 枚のカードを削除`, // Delete N cards
   "board.addCardHere": "カード", // Card
   "board.addCardMenu": "カードを追加", // Add card
   "board.noCards": "カードなし", // No cards

@@ -1074,6 +1074,8 @@ const de: typeof en = {
   "board.columnName": "Spaltenname", // Column name
   "board.renameColumn": "Umbenennen", // Rename
   "board.deleteColumn": "Spalte löschen", // Delete column
+  "board.deleteAllCards": "Alle Karten löschen", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => n === 1 ? "1 Karte löschen" : `${n} Karten löschen`, // Delete N cards
   "board.addCardHere": "Karte", // Card
   "board.addCardMenu": "Karte hinzufügen", // Add card
   "board.noCards": "Keine Karten", // No cards

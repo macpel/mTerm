@@ -1064,6 +1064,8 @@ const vi: typeof en = {
   "board.columnName": "Tên cột",
   "board.renameColumn": "Đổi tên",
   "board.deleteColumn": "Xóa cột",
+  "board.deleteAllCards": "Xóa tất cả thẻ",
+  "board.deleteAllConfirm": (n: number) => `Xóa ${n} thẻ`,
   "board.addCardHere": "Thẻ",
   "board.addCardMenu": "Thêm thẻ",
   "board.noCards": "Không có thẻ",

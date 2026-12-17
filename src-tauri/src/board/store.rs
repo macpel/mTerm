@@ -744,6 +744,13 @@ pub fn delete_card(conn: &Connection, board: &str, number: i64, _actor: &Actor) 
     Ok(())
 }
 
+/// Delete every card in a column; the column itself stays.
+pub fn clear_column(conn: &Connection, board: &str, column: &str) -> Result<()> {
+    check_column(conn, board, column)?;
+    conn.execute("DELETE FROM board_cards WHERE board_key=?1 AND column_id=?2", params![board, column]).map_err(db)?;
+    Ok(())
+}
+
 /// One card with its history (newest first).
 pub fn card_detail(conn: &Connection, board: &str, number: i64) -> Result<Value> {
     let mut card = card_json(conn, board, number)?;

@@ -10,6 +10,7 @@ import {
   COLUMN_ROLES,
   boardCardMove,
   boardColumnAdd,
+  boardColumnClear,
   boardColumnDelete,
   boardColumnMove,
   boardColumnRename,
@@ -169,12 +170,14 @@ export function BoardView({ projectId, hidden }: { projectId: string; hidden: bo
               column={column}
               label={columnLabel(t, column)}
               cards={cards.filter((c) => c.column === column.id)}
+              total={data?.cards.filter((c) => c.column === column.id).length ?? 0}
               onOpen={(n) => setOpen(n)}
               onMenu={(card, x, y) => setMenu({ card, x, y })}
               onMove={move}
               onAddCard={() => setAdding(column)}
               onRename={(name) => void boardColumnRename(projectId, column.id, name).catch(report)}
               onDelete={() => void boardColumnDelete(projectId, column.id).catch(report)}
+              onClearCards={() => void boardColumnClear(projectId, column.id).catch(report)}
               onMoveColumn={(dragged) => void boardColumnMove(projectId, dragged, column.id).catch(report)}
             />
           ))}

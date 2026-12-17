@@ -419,6 +419,19 @@ fn deleting_a_column_moves_its_cards_to_backlog() {
 }
 
 #[test]
+fn clearing_a_column_deletes_only_its_cards() {
+    let conn = db();
+    let (a, b, c) = (add(&conn, "a", "medium"), add(&conn, "b", "medium"), add(&conn, "c", "medium"));
+    store::move_card(&conn, PROJECT, a, "done", None, &Actor::User).unwrap();
+    store::move_card(&conn, PROJECT, b, "done", None, &Actor::User).unwrap();
+    store::clear_column(&conn, PROJECT, "done").unwrap();
+    assert!(column_order(&conn, "done").is_empty());
+    assert_eq!(column_order(&conn, "todo"), vec![c]);
+    assert_eq!(column_ids(&conn), vec!["backlog", "todo", "in_progress", "done"]);
+    assert!(store::clear_column(&conn, PROJECT, "nope").is_err());
+}
+
+#[test]
 fn backlog_cannot_be_renamed_moved_or_deleted() {
     let conn = db();
     let qa = store::add_column(&conn, PROJECT, Some("QA"), None).unwrap();

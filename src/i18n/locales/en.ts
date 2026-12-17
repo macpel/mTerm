@@ -1074,6 +1074,8 @@ const en = {
   "board.columnName": "Column name",
   "board.renameColumn": "Rename",
   "board.deleteColumn": "Delete column",
+  "board.deleteAllCards": "Delete all cards",
+  "board.deleteAllConfirm": (n: number) => n === 1 ? "Delete 1 card" : `Delete ${n} cards`,
   "board.addCardHere": "Card",
   "board.addCardMenu": "Add card",
   "board.noCards": "No cards",
