@@ -395,7 +395,7 @@ export function TabBar() {
               {...dragProps(tabId)}
               {...middleCloseProps(tabId)}
             >
-              <span style={{ color: "var(--text-dim)", display: "grid", flex: "none" }}>
+              <span style={{ color: "var(--c-blue)", display: "grid", flex: "none" }}>
                 <Icons.globe size={13} />
               </span>
               <span className="tnm">{label}</span>
@@ -485,7 +485,7 @@ export function TabBar() {
               {...dragProps(tabId)}
               {...middleCloseProps(tabId)}
             >
-              <span style={{ color: "var(--text-dim)", display: "grid", flex: "none" }}>
+              <span style={{ color: "var(--c-mag)", display: "grid", flex: "none" }}>
                 <Icons.board size={13} />
               </span>
               <span className="tnm">{label}</span>
@@ -504,7 +504,6 @@ export function TabBar() {
         }
         const session = sessions.find((s) => s.id === tabId) ?? ephemeralSessions[tabId];
         if (!session) return null;
-        const isAgent = session.kind !== "terminal";
         const isActive = tabId === activeTabId;
         // SessionTabStatus owns status/unread subscriptions. Compute one breadcrumb for both tooltip paths.
         const pathTitle = sessionPathTitle(session);
@@ -523,7 +522,7 @@ export function TabBar() {
           >
             <span
               style={{
-                color: isAgent ? "var(--text-secondary)" : "var(--text-dim)",
+                color: session.kind === "terminal" ? "var(--c-green)" : session.kind === "browser" ? "var(--c-blue)" : "var(--text-secondary)",
                 display: "grid",
                 flex: "none",
                 position: "relative",
