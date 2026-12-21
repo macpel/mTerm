@@ -1064,6 +1064,8 @@ const vi: typeof en = {
   "board.columnName": "Tên cột",
   "board.renameColumn": "Đổi tên",
   "board.deleteColumn": "Xóa cột",
+  "board.deleteAllCards": "Xóa tất cả thẻ",
+  "board.deleteAllConfirm": (n: number) => `Xóa ${n} thẻ`,
   "board.addCardHere": "Thẻ",
   "board.addCardMenu": "Thêm thẻ",
   "board.noCards": "Không có thẻ",
@@ -1415,6 +1417,7 @@ const vi: typeof en = {
   "tab.unsavedDot": "Thay đổi chưa lưu",
   "tab.newTerminal": "Terminal mới",
   "tab.newDocument": "Tài liệu mới",
+  "tab.newMenu": "Mới…",
   "tab.bgTitle": (n: number) =>
     `Thẻ được duy trì ở nền: ${n} (tiến trình vẫn đang chạy)`,
   "tab.bgLabel": (n: number) => `Nền ${n}`,

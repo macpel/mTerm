@@ -1058,6 +1058,8 @@ const zhTW: typeof en = {
   "board.columnName": "欄名稱", // Column name
   "board.renameColumn": "重新命名", // Rename
   "board.deleteColumn": "刪除欄", // Delete column
+  "board.deleteAllCards": "刪除所有卡片", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => `刪除 ${n} 張卡片`, // Delete N cards
   "board.addCardHere": "卡片", // Card
   "board.addCardMenu": "新增卡片", // Add card
   "board.noCards": "沒有卡片", // No cards
@@ -1412,6 +1414,7 @@ const zhTW: typeof en = {
   "tab.unsavedDot": "有未儲存的修改", // Unsaved changes
   "tab.newTerminal": "新增終端機", // New terminal
   "tab.newDocument": "新增文件", // New document
+  "tab.newMenu": "新增…", // New…
   "tab.bgTitle": (n) => `背景保活分頁：${n} 個（處理程序仍在執行）`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `背景 ${n}`, // Background {n}
   "tab.scratchFallback": "（臨時終端機）", // (scratch terminal)

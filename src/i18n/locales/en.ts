@@ -1074,6 +1074,8 @@ const en = {
   "board.columnName": "Column name",
   "board.renameColumn": "Rename",
   "board.deleteColumn": "Delete column",
+  "board.deleteAllCards": "Delete all cards",
+  "board.deleteAllConfirm": (n: number) => n === 1 ? "Delete 1 card" : `Delete ${n} cards`,
   "board.addCardHere": "Card",
   "board.addCardMenu": "Add card",
   "board.noCards": "No cards",
@@ -1441,6 +1443,7 @@ const en = {
   "tab.unsavedDot": "Unsaved changes",
   "tab.newTerminal": "New terminal",
   "tab.newDocument": "New document",
+  "tab.newMenu": "New…",
   "tab.bgTitle": (n: number) =>
     `Background keep-alive tabs: ${n} (processes still running)`,
   "tab.bgLabel": (n: number) => `Background ${n}`,

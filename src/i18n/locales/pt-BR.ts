@@ -1075,6 +1075,8 @@ const ptBR: typeof en = {
   "board.columnName": "Nome da coluna", // Column name
   "board.renameColumn": "Renomear", // Rename
   "board.deleteColumn": "Excluir coluna", // Delete column
+  "board.deleteAllCards": "Excluir todos os cartões", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => n === 1 ? "Excluir 1 cartão" : `Excluir ${n} cartões`, // Delete N cards
   "board.addCardHere": "Cartão", // Card
   "board.addCardMenu": "Adicionar cartão", // Add card
   "board.noCards": "Nenhum cartão", // No cards
@@ -1444,6 +1446,7 @@ const ptBR: typeof en = {
   "tab.unsavedDot": "Alterações não salvas", // Unsaved changes
   "tab.newTerminal": "Novo terminal", // New terminal
   "tab.newDocument": "Novo documento", // New document
+  "tab.newMenu": "Novo…", // New…
   "tab.bgTitle": (n) =>
     `Abas em segundo plano: ${n} (processos ainda em execução)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `Fundo ${n}`, // Background {n}

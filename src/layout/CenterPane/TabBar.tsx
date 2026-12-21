@@ -98,6 +98,7 @@ export function TabBar() {
 
   // Tab context menu assembled by tab type during rendering.
   const [menu, setMenu] = useState<{ x: number; y: number; tabId: string } | null>(null);
+  const [addMenu, setAddMenu] = useState<{ x: number; y: number } | null>(null);
 
   // Temporary terminals have no Edit Session dialog, so their context-menu Rename action edits the tab title
   // in place and persists it through the existing frontend-layout path.
@@ -394,7 +395,7 @@ export function TabBar() {
               {...dragProps(tabId)}
               {...middleCloseProps(tabId)}
             >
-              <span style={{ color: "var(--text-dim)", display: "grid", flex: "none" }}>
+              <span style={{ color: "var(--c-blue)", display: "grid", flex: "none" }}>
                 <Icons.globe size={13} />
               </span>
               <span className="tnm">{label}</span>
@@ -484,7 +485,7 @@ export function TabBar() {
               {...dragProps(tabId)}
               {...middleCloseProps(tabId)}
             >
-              <span style={{ color: "var(--text-dim)", display: "grid", flex: "none" }}>
+              <span style={{ color: "var(--c-mag)", display: "grid", flex: "none" }}>
                 <Icons.board size={13} />
               </span>
               <span className="tnm">{label}</span>
@@ -503,7 +504,6 @@ export function TabBar() {
         }
         const session = sessions.find((s) => s.id === tabId) ?? ephemeralSessions[tabId];
         if (!session) return null;
-        const isAgent = session.kind !== "terminal";
         const isActive = tabId === activeTabId;
         // SessionTabStatus owns status/unread subscriptions. Compute one breadcrumb for both tooltip paths.
         const pathTitle = sessionPathTitle(session);
@@ -522,7 +522,7 @@ export function TabBar() {
           >
             <span
               style={{
-                color: isAgent ? "var(--text-secondary)" : "var(--text-dim)",
+                color: session.kind === "terminal" ? "var(--c-green)" : session.kind === "browser" ? "var(--c-blue)" : "var(--text-secondary)",
                 display: "grid",
                 flex: "none",
                 position: "relative",
@@ -565,9 +565,30 @@ export function TabBar() {
         );
       })}
       <MemoryTab />
-      {!isShareSurface && <button className="tab-add" title={t("tab.newTerminal")} onClick={() => newScratchTab()}>
+      {!isShareSurface && <button
+        className="tab-add"
+        title={t("tab.newMenu")}
+        onClick={(e) => {
+          const r = e.currentTarget.getBoundingClientRect();
+          setAddMenu({ x: r.left, y: r.bottom });
+        }}
+      >
         <Icons.plus size={14} />
       </button>}
+      {addMenu && (
+        <ContextMenu
+          x={addMenu.x}
+          y={addMenu.y}
+          onClose={() => setAddMenu(null)}
+          items={[
+            { label: t("tab.newTerminal"), icon: <Icons.terminal size={14} />, onClick: () => newScratchTab() },
+            { label: t("tab.newDocument"), icon: <Icons.filePlus size={14} />, onClick: () => newDocTab() },
+            ...(isTauri || env.isElectron
+              ? [{ label: t("titlebar.browser"), icon: <Icons.compass size={14} />, onClick: () => useTermStore.getState().openBrowserTab() }]
+              : []),
+          ]}
+        />
+      )}
       {/* Permanent entries on the right, separated from the tabs: new terminal, new document, built-in browser tab. */}
       {!isShareSurface && <div style={{ marginLeft: "auto", display: "flex", flex: "none" }}>
         <button className="tab-add" title={t("tab.newTerminal")} onClick={() => newScratchTab()}>

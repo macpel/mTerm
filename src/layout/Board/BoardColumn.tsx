@@ -14,23 +14,29 @@ export function BoardColumn({
   column,
   label,
   cards,
+  total,
   onOpen,
   onMenu,
   onMove,
   onAddCard,
   onRename,
   onDelete,
+  onClearCards,
   onMoveColumn,
 }: {
   column: BoardColumnInfo;
   label: string;
   cards: Card[];
+  /** Cards in this column, including those hidden by the search and filters. */
+  total: number;
   onOpen: (number: number) => void;
   onMenu: (card: Card, x: number, y: number) => void;
   onMove: (number: number, column: string, beforeNumber?: number) => void;
   onAddCard: () => void;
   onRename: (name: string) => void;
   onDelete: () => void;
+  /** Delete every card in this column. */
+  onClearCards: () => void;
   /** A column was dropped here: move it before this one. */
   onMoveColumn: (dragged: string) => void;
 }) {
@@ -136,6 +142,14 @@ export function BoardColumn({
             { label: t("board.addCardMenu"), icon: <Icons.plus size={13} />, onClick: onAddCard },
             { label: t("board.renameColumn"), icon: <Icons.rename size={13} />, onClick: () => setRenaming(label) },
             { label: "", separator: true },
+            {
+              label: t("board.deleteAllCards"),
+              icon: <Icons.trash size={13} />,
+              danger: true,
+              disabled: total === 0,
+              // The submenu is the confirmation: a second click on "Delete N cards".
+              submenu: [{ label: t("board.deleteAllConfirm", total), danger: true, onClick: onClearCards }],
+            },
             { label: t("board.deleteColumn"), icon: <Icons.trash size={13} />, danger: true, onClick: onDelete },
           ]}
         />

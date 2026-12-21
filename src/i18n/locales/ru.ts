@@ -1084,6 +1084,8 @@ const ru: typeof en = {
   "board.columnName": "Название колонки", // Column name
   "board.renameColumn": "Переименовать", // Rename
   "board.deleteColumn": "Удалить колонку", // Delete column
+  "board.deleteAllCards": "Удалить все карточки", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => `Удалить карточки: ${n}`, // Delete N cards
   "board.addCardHere": "Карточка", // Card
   "board.addCardMenu": "Добавить карточку", // Add card
   "board.noCards": "Нет карточек", // No cards
@@ -1455,6 +1457,7 @@ const ru: typeof en = {
   "tab.unsavedDot": "Несохранённые изменения", // Unsaved changes
   "tab.newTerminal": "Новый терминал", // New terminal
   "tab.newDocument": "Новый документ", // New document
+  "tab.newMenu": "Создать…", // New…
   "tab.bgTitle": (n) => `Фоновые вкладки: ${n} (процессы продолжают работать)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `Фон ${n}`, // Background {n}
   "tab.scratchFallback": "(временный терминал)", // (scratch terminal)

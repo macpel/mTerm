@@ -120,6 +120,10 @@ pub fn dispatch(app: &AppCtx, cmd: &str, args: &Value) -> Result<Value> {
                 store::delete_column(conn, &key, text(args, "columnId")?, &Actor::User)?;
                 Value::Null
             }
+            "board_column_clear" => {
+                store::clear_column(conn, &key, text(args, "columnId")?)?;
+                Value::Null
+            }
             "board_claim" => store::claim(conn, &key, number(args, "number")?, text(args, "sessionId")?)?,
             _ => return Err(format!("Unknown board command {cmd}.")),
         }

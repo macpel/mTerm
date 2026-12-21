@@ -1077,6 +1077,8 @@ const fr: typeof en = {
   "board.columnName": "Nom de la colonne", // Column name
   "board.renameColumn": "Renommer", // Rename
   "board.deleteColumn": "Supprimer la colonne", // Delete column
+  "board.deleteAllCards": "Supprimer toutes les cartes", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => n === 1 ? "Supprimer 1 carte" : `Supprimer ${n} cartes`, // Delete N cards
   "board.addCardHere": "Carte", // Card
   "board.addCardMenu": "Ajouter une carte", // Add card
   "board.noCards": "Aucune carte", // No cards
@@ -1447,6 +1449,7 @@ const fr: typeof en = {
   "tab.unsavedDot": "Modifications non enregistrées", // Unsaved changes
   "tab.newTerminal": "Nouveau terminal", // New terminal
   "tab.newDocument": "Nouveau document", // New document
+  "tab.newMenu": "Nouveau…", // New…
   "tab.bgTitle": (n) =>
     `Onglets maintenus en arrière-plan : ${n} (processus toujours actifs)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `Arrière-plan ${n}`, // Background {n}

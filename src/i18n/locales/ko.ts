@@ -1070,6 +1070,8 @@ const ko: typeof en = {
   "board.columnName": "열 이름", // Column name
   "board.renameColumn": "이름 바꾸기", // Rename
   "board.deleteColumn": "열 삭제", // Delete column
+  "board.deleteAllCards": "모든 카드 삭제", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => `카드 ${n}개 삭제`, // Delete N cards
   "board.addCardHere": "카드", // Card
   "board.addCardMenu": "카드 추가", // Add card
   "board.noCards": "카드 없음", // No cards
@@ -1429,6 +1431,7 @@ const ko: typeof en = {
   "tab.unsavedDot": "저장되지 않은 변경", // Unsaved changes
   "tab.newTerminal": "새 터미널", // New terminal
   "tab.newDocument": "새 문서", // New document
+  "tab.newMenu": "새로 만들기…", // New…
   "tab.bgTitle": (n) => `백그라운드 유지 탭: ${n}개 (프로세스 실행 중)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `백그라운드 ${n}`, // Background {n}
   "tab.scratchFallback": "(임시 터미널)", // (scratch terminal)

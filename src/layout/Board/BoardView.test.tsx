@@ -21,6 +21,7 @@ vi.mock("../../ipc/board", async (importOriginal) => ({
   boardColumnRename: vi.fn(() => Promise.resolve()),
   boardColumnMove: vi.fn(() => Promise.resolve()),
   boardColumnDelete: vi.fn(() => Promise.resolve()),
+  boardColumnClear: vi.fn(() => Promise.resolve()),
   onBoardChanged: vi.fn((_projectId: string, cb: () => void) => {
     h.changed = cb;
     return Promise.resolve(() => {});
@@ -35,6 +36,7 @@ import {
   boardCardCreate,
   boardCardMove,
   boardColumnAdd,
+  boardColumnClear,
   boardColumnDelete,
   boardColumnMove,
   boardColumnRename,
@@ -144,6 +146,26 @@ describe("BoardView", () => {
     openMenu();
     fireEvent.click(await screen.findByRole("menuitem", { name: "board.deleteColumn" }));
     expect(boardColumnDelete).toHaveBeenCalledWith("p1", "todo");
+  });
+
+  it("column menu deletes all cards after a second click, counting cards hidden by filters", async () => {
+    h.data!.cards.push(card(4, { column: "done", title: "Shipped" }), card(5, { column: "done", title: "Also shipped" }));
+    render(<BoardView projectId="p1" hidden={false} />);
+    await screen.findByText("Login crash");
+    fireEvent.change(screen.getByLabelText("board.search"), { target: { value: "Also" } });
+    fireEvent.click(within(column("board.column.done")).getByRole("button", { name: "board.columnMenu" }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: "board.deleteAllCards" }));
+    expect(boardColumnClear).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole("menuitem", { name: "board.deleteAllConfirm:2" }));
+    expect(boardColumnClear).toHaveBeenCalledWith("p1", "done");
+  });
+
+  it("Delete all cards is disabled on an empty column", async () => {
+    render(<BoardView projectId="p1" hidden={false} />);
+    await screen.findByText("Login crash");
+    fireEvent.click(within(column("board.column.done")).getByRole("button", { name: "board.columnMenu" }));
+    const item = await screen.findByRole("menuitem", { name: "board.deleteAllCards" });
+    expect(item.getAttribute("aria-disabled")).toBe("true");
   });
 
   it("Backlog has no drag handle or column menu", async () => {

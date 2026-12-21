@@ -1074,6 +1074,8 @@ const ja: typeof en = {
   "board.columnName": "列の名前", // Column name
   "board.renameColumn": "名前を変更", // Rename
   "board.deleteColumn": "列を削除", // Delete column
+  "board.deleteAllCards": "すべてのカードを削除", // Delete all cards
+  "board.deleteAllConfirm": (n: number) => `${n} 枚のカードを削除`, // Delete N cards
   "board.addCardHere": "カード", // Card
   "board.addCardMenu": "カードを追加", // Add card
   "board.noCards": "カードなし", // No cards
@@ -1437,6 +1439,7 @@ const ja: typeof en = {
   "tab.unsavedDot": "未保存の変更あり", // Unsaved changes
   "tab.newTerminal": "新規ターミナル", // New terminal
   "tab.newDocument": "新規ドキュメント", // New document
+  "tab.newMenu": "新規…", // New…
   "tab.bgTitle": (n) => `バックグラウンド常駐タブ: ${n} 件（プロセスは実行中）`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `バックグラウンド ${n}`, // Background {n}
   "tab.scratchFallback": "（一時ターミナル）", // (scratch terminal)
