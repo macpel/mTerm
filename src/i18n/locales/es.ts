@@ -1448,6 +1448,7 @@ const es: typeof en = {
   "tab.unsavedDot": "Cambios sin guardar", // Unsaved changes
   "tab.newTerminal": "Nuevo terminal", // New terminal
   "tab.newDocument": "Nuevo documento", // New document
+  "tab.newMenu": "Nuevo…", // New…
   "tab.bgTitle": (n) =>
     `Pestañas en segundo plano: ${n} (procesos aún en ejecución)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `Fondo ${n}`, // Background {n}

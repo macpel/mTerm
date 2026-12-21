@@ -1449,6 +1449,7 @@ const fr: typeof en = {
   "tab.unsavedDot": "Modifications non enregistrées", // Unsaved changes
   "tab.newTerminal": "Nouveau terminal", // New terminal
   "tab.newDocument": "Nouveau document", // New document
+  "tab.newMenu": "Nouveau…", // New…
   "tab.bgTitle": (n) =>
     `Onglets maintenus en arrière-plan : ${n} (processus toujours actifs)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `Arrière-plan ${n}`, // Background {n}

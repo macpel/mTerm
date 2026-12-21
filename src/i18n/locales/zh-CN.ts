@@ -1413,6 +1413,7 @@ const zhCN: typeof en = {
   "tab.unsavedDot": "有未保存修改",
   "tab.newTerminal": "新建终端",
   "tab.newDocument": "新建文档",
+  "tab.newMenu": "新建…",
   "tab.bgTitle": (n) => `后台保活标签：${n} 个（进程仍在运行）`,
   "tab.bgLabel": (n) => `后台 ${n}`,
   "tab.scratchFallback": "（临时终端）",

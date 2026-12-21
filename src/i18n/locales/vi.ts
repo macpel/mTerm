@@ -1417,6 +1417,7 @@ const vi: typeof en = {
   "tab.unsavedDot": "Thay đổi chưa lưu",
   "tab.newTerminal": "Terminal mới",
   "tab.newDocument": "Tài liệu mới",
+  "tab.newMenu": "Mới…",
   "tab.bgTitle": (n: number) =>
     `Thẻ được duy trì ở nền: ${n} (tiến trình vẫn đang chạy)`,
   "tab.bgLabel": (n: number) => `Nền ${n}`,

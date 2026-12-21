@@ -1445,6 +1445,7 @@ const de: typeof en = {
   "tab.unsavedDot": "Ungespeicherte Änderungen", // Unsaved changes
   "tab.newTerminal": "Neues Terminal", // New terminal
   "tab.newDocument": "Neues Dokument", // New document
+  "tab.newMenu": "Neu…", // New…
   "tab.bgTitle": (n) => `Hintergrund-Tabs: ${n} (Prozesse laufen weiter)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `Hintergrund ${n}`, // Background {n}
   "tab.scratchFallback": "(temporäres Terminal)", // (scratch terminal)

@@ -1446,6 +1446,7 @@ const ptBR: typeof en = {
   "tab.unsavedDot": "Alterações não salvas", // Unsaved changes
   "tab.newTerminal": "Novo terminal", // New terminal
   "tab.newDocument": "Novo documento", // New document
+  "tab.newMenu": "Novo…", // New…
   "tab.bgTitle": (n) =>
     `Abas em segundo plano: ${n} (processos ainda em execução)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `Fundo ${n}`, // Background {n}

@@ -1414,6 +1414,7 @@ const zhTW: typeof en = {
   "tab.unsavedDot": "有未儲存的修改", // Unsaved changes
   "tab.newTerminal": "新增終端機", // New terminal
   "tab.newDocument": "新增文件", // New document
+  "tab.newMenu": "新增…", // New…
   "tab.bgTitle": (n) => `背景保活分頁：${n} 個（處理程序仍在執行）`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `背景 ${n}`, // Background {n}
   "tab.scratchFallback": "（臨時終端機）", // (scratch terminal)

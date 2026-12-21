@@ -1443,6 +1443,7 @@ const en = {
   "tab.unsavedDot": "Unsaved changes",
   "tab.newTerminal": "New terminal",
   "tab.newDocument": "New document",
+  "tab.newMenu": "New…",
   "tab.bgTitle": (n: number) =>
     `Background keep-alive tabs: ${n} (processes still running)`,
   "tab.bgLabel": (n: number) => `Background ${n}`,

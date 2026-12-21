@@ -1431,6 +1431,7 @@ const ko: typeof en = {
   "tab.unsavedDot": "저장되지 않은 변경", // Unsaved changes
   "tab.newTerminal": "새 터미널", // New terminal
   "tab.newDocument": "새 문서", // New document
+  "tab.newMenu": "새로 만들기…", // New…
   "tab.bgTitle": (n) => `백그라운드 유지 탭: ${n}개 (프로세스 실행 중)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `백그라운드 ${n}`, // Background {n}
   "tab.scratchFallback": "(임시 터미널)", // (scratch terminal)

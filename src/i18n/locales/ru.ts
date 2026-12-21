@@ -1457,6 +1457,7 @@ const ru: typeof en = {
   "tab.unsavedDot": "Несохранённые изменения", // Unsaved changes
   "tab.newTerminal": "Новый терминал", // New terminal
   "tab.newDocument": "Новый документ", // New document
+  "tab.newMenu": "Создать…", // New…
   "tab.bgTitle": (n) => `Фоновые вкладки: ${n} (процессы продолжают работать)`, // Background keep-alive tabs: {n}…
   "tab.bgLabel": (n) => `Фон ${n}`, // Background {n}
   "tab.scratchFallback": "(временный терминал)", // (scratch terminal)
